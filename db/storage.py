@@ -18,3 +18,13 @@ def create_table(name, schema):
 
     with open(path, "w") as f:
         json.dump(table, f)
+
+def insert_row(table, row):
+    path = table_path(table)
+    with open(path) as f:
+        data = json.load(f)
+
+    data["rows"].append(row)
+
+    with open(path, "w") as f:
+        json.dump(data, f)

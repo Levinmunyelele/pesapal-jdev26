@@ -28,3 +28,10 @@ def insert_row(table, row):
 
     with open(path, "w") as f:
         json.dump(data, f)
+
+def drop_table(name):
+    path = table_path(name)
+    if not os.path.exists(path):
+        raise Exception("Table does not exist")
+
+    os.remove(path)

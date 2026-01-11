@@ -22,10 +22,26 @@ def create_table(name, meta):
         json.dump(table, f)
         json.dump(table, f)
 
-def insert_row(table, row):
+def insert_row(table, values):
     path = table_path(table)
     with open(path) as f:
         data = json.load(f)
+
+    schema_cols = list(data["schema"].keys())
+    row = dict(zip(schema_cols, values))
+
+    # PRIMARY KEY
+    pk = data["constraints"].get("primary")
+    if pk:
+        for r in data["rows"]:
+            if r[pk] == row[pk]:
+                raise Exception("Primary key violation")
+
+    # UNIQUE
+    for u in data["constraints"].get("unique", []):
+        for r in data["rows"]:
+            if r[u] == row[u]:
+                raise Exception(f"Unique constraint violation on {u}")
 
     data["rows"].append(row)
 

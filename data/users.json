@@ -1,1 +1,1 @@
-{"schema": {"id": "INT", "name": "TEXT"}, "rows": []}
+{"schema": {"id": "INT", "email": "TEXT", "name": "TEXT"}, "constraints": {"primary": "id", "unique": ["email"]}, "indexes": {"primary": {"1": {"id": "1", "email": "a@b.com", "name": "Levin"}, "2": {"id": "2", "email": "b@c.com", "name": "Alice"}}}, "rows": [{"id": "1", "email": "a@b.com", "name": "Levin"}, {"id": "2", "email": "b@c.com", "name": "Alice"}]}

@@ -64,9 +64,11 @@ def parse_insert(cmd):
 
 
 def parse_select(cmd):
-    # SELECT * FROM users WHERE id = 1
+    # example: SELECT * FROM users JOIN orders ON users.id = orders.user_id WHERE id = 1
     where = None
+    join = None
 
+    # handle WHERE
     if "WHERE" in cmd.upper():
         cmd, where_part = cmd.split("WHERE")
         col, val = where_part.strip().split("=")
@@ -75,11 +77,27 @@ def parse_select(cmd):
     parts = cmd.split()
     table = parts[3]
 
+    # handle JOIN
+    if "JOIN" in cmd.upper():
+        join_idx = parts.index("JOIN")
+        join_table = parts[join_idx + 1]
+        on_idx = parts.index("ON")
+        left_col, right_col = parts[on_idx + 1].split("=")
+        join = {
+            "table": join_table,
+            "left_col": left_col.strip(),
+            "right_col": right_col.strip()
+        }
+
     return {
         "type": "SELECT",
         "table": table,
-        "where": where
+        "where": where,
+        "join": join
     }
+
+
+
 def parse_drop(cmd):
     # DROP TABLE users
     m = re.match(r"DROP TABLE (\w+)", cmd, re.IGNORECASE)

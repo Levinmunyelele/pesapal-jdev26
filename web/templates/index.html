@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MiniDB Web Client</title>
+</head>
+<body>
+    <h1>MiniDB Web Client</h1>
+    <textarea id="sql" rows="4" cols="50">SELECT * FROM users;</textarea><br>
+    <button onclick="runQuery()">Run SQL</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function runQuery() {
+            const sql = document.getElementById("sql").value;
+            const res = await fetch("/query", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({sql})
+            });
+            const data = await res.json();
+            document.getElementById("result").textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>

@@ -91,6 +91,7 @@ DROP TABLE users;
 - No UPDATE or DELETE statements
 - No transactions or concurrency control
 - No query optimizer
+  
 Planned improvements include:
 - UPDATE and DELETE support
 - Multi-column and secondary indexes
@@ -105,3 +106,4 @@ This project was designed and implemented by Levin Munyelele.
 AI tools (ChatGPT,Gemini) were used as development assistants for reasoning, debugging,
 and documentation support. All architectural and implementation decisions were
 made by the author.
+
